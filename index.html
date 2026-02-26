@@ -1,0 +1,1690 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>I&A Tecnología | Soluciones tecnológicas personalizadas</title>
+    <meta
+      name="description"
+      content="I&A Tecnología — Empresa chilena de desarrollo de software, integración de sistemas y soluciones en la nube. Especialistas en salud, fintech y pagos."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        /* Dark theme (default) */
+        --bg-deep: #0f0f0f;
+        --bg-dark: #161616;
+        --bg-card: #1e1e1e;
+        --bg-card2: #252525;
+        --accent: #c8a96e;
+        --accent2: #8fb3c8;
+        --border: rgba(255, 255, 255, 0.07);
+        --text-primary: #f0f0f0;
+        --text-muted: #8a8a8a;
+        --text-light: #b8b8b8;
+        --white: #ffffff;
+        --gradient-hero: linear-gradient(
+          135deg,
+          #0f0f0f 0%,
+          #1a1a1a 40%,
+          #1e2228 100%
+        );
+        --gradient-accent: linear-gradient(135deg, #c8a96e 0%, #e8c990 100%);
+        --gradient-blue: linear-gradient(135deg, #3a5a78 0%, #2a4a60 100%);
+        --glass: rgba(255, 255, 255, 0.04);
+        --glass-border: rgba(255, 255, 255, 0.09);
+        --radius: 16px;
+        --radius-sm: 10px;
+        --shadow: 0 4px 32px rgba(0, 0, 0, 0.5);
+      }
+
+      [data-theme="light"] {
+        --bg-deep: #f7f7f7;
+        --bg-dark: #ffffff;
+        --bg-card: #ffffff;
+        --bg-card2: #f0f0f0;
+        --accent: #b8860b; /* dark goldenrod */
+        --accent2: #4682b4; /* steelblue */
+        --border: rgba(0, 0, 0, 0.08);
+        --text-primary: #1a1a1a;
+        --text-muted: #6a6a6a;
+        --text-light: #4a4a4a;
+        --white: #ffffff;
+        --gradient-hero: linear-gradient(
+          135deg,
+          #f7f7f7 0%,
+          #eaeaea 40%,
+          #f0f0f0 100%
+        );
+        --gradient-accent: linear-gradient(135deg, #b8860b 0%, #d4a918 100%);
+        --gradient-blue: linear-gradient(135deg, #4682b4 0%, #3a6ea5 100%);
+        --glass: rgba(0, 0, 0, 0.02);
+        --glass-border: rgba(0, 0, 0, 0.06);
+        --shadow: 0 4px 32px rgba(0, 0, 0, 0.08);
+      }
+
+      html {
+        scroll-behavior: smooth;
+        transition: background 0.3s ease;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg-deep);
+        color: var(--text-primary);
+        overflow-x: hidden;
+        line-height: 1.6;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+
+      /* ──────────────────────── NAVBAR ──────────────────────── */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 6%;
+        background: rgba(15, 15, 15, 0.8);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        transition: all 0.3s ease;
+      }
+      .navbar.scrolled {
+        padding: 12px 6%;
+        box-shadow: var(--shadow);
+      }
+      [data-theme="light"] .navbar {
+        background: rgba(255, 255, 255, 0.85);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--white);
+      }
+      [data-theme="light"] .nav-logo {
+        color: #1a1a1a;
+      }
+      .nav-logo svg {
+        width: 36px;
+        height: 36px;
+      }
+      .nav-logo-text {
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .nav-logo-sub {
+        font-size: 0.6rem;
+        font-weight: 400;
+        letter-spacing: 0.15em;
+        color: var(--text-muted);
+        display: block;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--text-light);
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: color 0.2s;
+        letter-spacing: 0.02em;
+      }
+      .nav-links a:hover {
+        color: var(--white);
+      }
+      [data-theme="light"] .nav-links a:hover {
+        color: #1a1a1a;
+      }
+
+      .nav-cta {
+        background: var(--gradient-accent);
+        color: #0f0f0f;
+        padding: 10px 22px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 700;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        letter-spacing: 0.02em;
+      }
+      .nav-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(200, 169, 110, 0.35);
+      }
+
+      /* Theme toggle button */
+      .theme-toggle {
+        background: var(--glass);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        margin-right: 12px;
+        transition: all 0.2s;
+        color: var(--text-light);
+      }
+      .theme-toggle:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.18);
+        color: var(--white);
+      }
+      [data-theme="light"] .theme-toggle:hover {
+        background: rgba(0, 0, 0, 0.05);
+        border-color: rgba(0, 0, 0, 0.1);
+        color: #1a1a1a;
+      }
+
+      /* ──────────────────────── HERO ──────────────────────── */
+      .hero {
+        min-height: 100vh;
+        background: var(--gradient-hero);
+        display: flex; align-items: center; justify-content: center;
+        padding: 140px 6% 80px;
+        position: relative; overflow: hidden;
+        text-align: center;
+        transition: background 0.3s ease;
+      }
+
+      .hero-video {
+        position: absolute; top: 0; left: 0;
+        width: 100%; height: 100%;
+        object-fit: cover; z-index: 0;
+        opacity: 0.18;
+      }
+      .hero-overlay {
+        position: absolute; inset: 0; z-index: 1;
+        background: linear-gradient(to bottom, rgba(15,15,15,0.6) 0%, rgba(15,15,15,0.85) 100%);
+      }
+      [data-theme="light"] .hero-overlay {
+        background: linear-gradient(to bottom, rgba(247,247,247,0.6) 0%, rgba(247,247,247,0.85) 100%);
+      }
+
+      .geo-shape {
+        position: absolute;
+        pointer-events: none;
+      }
+      .geo-1 {
+        top: -120px;
+        right: -100px;
+        width: 600px;
+        height: 600px;
+        background: linear-gradient(
+          135deg,
+          rgba(200, 169, 110, 0.07) 0%,
+          transparent 60%
+        );
+        clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        animation: float1 8s ease-in-out infinite;
+      }
+      .geo-2 {
+        bottom: -80px;
+        left: 45%;
+        width: 400px;
+        height: 400px;
+        background: linear-gradient(
+          135deg,
+          rgba(143, 179, 200, 0.05) 0%,
+          transparent 60%
+        );
+        clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        animation: float2 10s ease-in-out infinite;
+      }
+      .geo-3 {
+        top: 30%;
+        right: 5%;
+        width: 200px;
+        height: 200px;
+        border: 1px solid rgba(200, 169, 110, 0.12);
+        clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        animation: rotate 20s linear infinite;
+      }
+
+      @keyframes float1 {
+        0%,100% { transform: translate(0,0) rotate(0deg); }
+        50% { transform: translate(-20px,20px) rotate(5deg); }
+      }
+      @keyframes float2 {
+        0%,100% { transform: translate(0,0) rotate(0deg); }
+        50% { transform: translate(20px,-15px) rotate(-5deg); }
+      }
+      @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      /* ──────────────────────── REST OF STYLES (unchanged) ──────────────────────── */
+      .hero-content {
+        max-width: 780px;
+        width: 100%;
+        position: relative; z-index: 2;
+        display: flex; flex-direction: column; align-items: center;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(200, 169, 110, 0.12);
+        border: 1px solid rgba(200, 169, 110, 0.25);
+        color: var(--accent);
+        padding: 6px 14px;
+        border-radius: 100px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 28px;
+        animation: fadeUp 0.6s ease both;
+      }
+      .hero-badge::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        animation: pulse 2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%,100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(0.8); }
+      }
+
+      .hero-title {
+        font-size: clamp(2.4rem, 5vw, 4rem);
+        font-weight: 800;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        margin-bottom: 24px;
+        animation: fadeUp 0.6s 0.1s ease both;
+      }
+      .hero-title .highlight {
+        background: var(--gradient-accent);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-desc {
+        font-size: 1.05rem;
+        color: var(--text-light);
+        max-width: 560px;
+        line-height: 1.75;
+        margin: 0 auto 40px;
+        animation: fadeUp 0.6s 0.2s ease both;
+      }
+
+      .hero-actions {
+        display: flex; gap: 16px; flex-wrap: wrap;
+        justify-content: center;
+        animation: fadeUp 0.6s 0.3s ease both;
+      }
+      .btn-primary {
+        background: var(--gradient-accent);
+        color: #0f0f0f;
+        padding: 14px 32px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 32px rgba(200, 169, 110, 0.35);
+      }
+      .btn-secondary {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        color: var(--text-primary);
+        padding: 14px 32px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+        backdrop-filter: blur(10px);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+      [data-theme="light"] .btn-secondary:hover {
+        background: rgba(0, 0, 0, 0.05);
+        border-color: rgba(0, 0, 0, 0.1);
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ──────────────────────── STATS ──────────────────────── */
+      .stats {
+        background: var(--bg-dark);
+        padding: 64px 6%;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        transition: background 0.3s ease, border-color 0.3s ease;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 0;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      .stat-item {
+        text-align: center;
+        padding: 32px 24px;
+        border-right: 1px solid var(--border);
+        position: relative;
+      }
+      .stat-item:last-child {
+        border-right: none;
+      }
+      .stat-number {
+        font-size: 2.8rem;
+        font-weight: 800;
+        background: var(--gradient-accent);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+      .stat-label {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+      }
+
+      /* ──────────────────────── SECTION COMMON ──────────────────────── */
+      section { padding: 96px 6%; }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .section-tag {
+        display: inline-block;
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .section-title {
+        font-size: clamp(1.8rem, 3vw, 2.6rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        margin-bottom: 16px;
+      }
+      .section-desc {
+        color: var(--text-muted);
+        font-size: 1rem;
+        max-width: 560px;
+        line-height: 1.75;
+      }
+      .section-header {
+        margin-bottom: 60px;
+        text-align: center;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .section-header .section-desc { margin: 0 auto; }
+
+      /* ──────────────────────── CONOCIMIENTO ──────────────────────── */
+      .conocimiento {
+        background: var(--bg-deep);
+        transition: background 0.3s ease;
+      }
+      .conocimiento-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .conocimiento-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 32px 28px;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s,
+          border-color 0.3s,
+          background 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .conocimiento-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--gradient-accent);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .conocimiento-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+        border-color: rgba(200, 169, 110, 0.2);
+      }
+      .conocimiento-card:hover::before {
+        opacity: 1;
+      }
+      .card-icon {
+        width: 52px;
+        height: 52px;
+        background: rgba(200, 169, 110, 0.1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+      }
+      .card-title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .card-desc {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        line-height: 1.65;
+      }
+
+      /* ──────────────────────── SERVICIOS ──────────────────────── */
+      .servicios {
+        background: var(--bg-dark);
+        transition: background 0.3s ease;
+      }
+      .servicios-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .servicio-card {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius);
+        padding: 40px 32px;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .servicio-card:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(200, 169, 110, 0.25);
+        transform: translateY(-4px);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+      }
+      .servicio-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+      }
+      .servicio-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+      .servicio-desc {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        line-height: 1.7;
+        flex: 1;
+      }
+      .servicio-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tag {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        padding: 4px 10px;
+        border-radius: 100px;
+        font-size: 0.72rem;
+        font-weight: 500;
+      }
+
+      /* ──────────────────────── PRODUCTOS ──────────────────────── */
+      .productos {
+        background: var(--bg-deep);
+        transition: background 0.3s ease;
+      }
+      .productos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .producto-card {
+        background: var(--bg-card2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 36px 30px;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .producto-card::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        transition: transform 0.3s;
+        transform: scaleX(0);
+      }
+      .producto-card.salud::after {
+        background: linear-gradient(90deg, #5fa8d3, #3a7aa8);
+      }
+      .producto-card.monitor::after {
+        background: linear-gradient(90deg, #c8a96e, #e8c990);
+      }
+      .producto-card.dte::after {
+        background: linear-gradient(90deg, #7aad7a, #5a9a5a);
+      }
+      .producto-card.pasarela::after {
+        background: linear-gradient(90deg, #9a7acd, #7a5ab0);
+      }
+
+      .producto-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+      }
+      .producto-card:hover::after {
+        transform: scaleX(1);
+      }
+
+      .producto-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 100px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+      }
+      .salud .producto-badge {
+        background: rgba(95, 168, 211, 0.15);
+        color: #5fa8d3;
+      }
+      .monitor .producto-badge {
+        background: rgba(200, 169, 110, 0.15);
+        color: var(--accent);
+      }
+      .dte .producto-badge {
+        background: rgba(122, 173, 122, 0.15);
+        color: #7aad7a;
+      }
+      .pasarela .producto-badge {
+        background: rgba(154, 122, 205, 0.15);
+        color: #9a7acd;
+      }
+
+      .producto-name {
+        font-size: 1.35rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+      }
+      .producto-desc {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        line-height: 1.7;
+        margin-bottom: 20px;
+      }
+      .producto-clients {
+        border-top: 1px solid var(--border);
+        padding-top: 16px;
+        color: var(--text-muted);
+        font-size: 0.78rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .producto-clients strong {
+        color: var(--text-light);
+      }
+
+      /* ──────────────────────── STACK ──────────────────────── */
+      .stack {
+        background: var(--bg-dark);
+        transition: background 0.3s ease;
+      }
+      .stack-categories {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+        align-items: center;
+      }
+      .stack-category-wrap {
+        width: 100%;
+        text-align: center;
+      }
+      .stack-category-title {
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .stack-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+      .pill {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        color: var(--text-light);
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .pill:hover {
+        border-color: rgba(200, 169, 110, 0.35);
+        color: var(--white);
+        background: rgba(200, 169, 110, 0.06);
+        transform: translateY(-2px);
+      }
+      .pill-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+      .dot-backend { background: #c8a96e; }
+      .dot-frontend { background: #5fa8d3; }
+      .dot-infra { background: #7aad7a; }
+      .dot-db { background: #9a7acd; }
+      .dot-qa { background: #d35f5f; }
+
+      /* ──────────────────────── CASOS DE ÉXITO ──────────────────────── */
+      .casos {
+        background: var(--bg-deep);
+        transition: background 0.3s ease;
+      }
+      .casos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .caso-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 36px 30px;
+        transition: all 0.3s;
+      }
+      .caso-card:hover {
+        border-color: rgba(200, 169, 110, 0.2);
+        transform: translateY(-4px);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+      }
+      .caso-icon {
+        font-size: 2rem;
+        margin-bottom: 16px;
+      }
+      .caso-org {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .caso-area {
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .caso-desc {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        line-height: 1.7;
+      }
+
+      /* ──────────────────────── CTA FINAL ──────────────────────── */
+      .cta-final {
+        background: var(--bg-dark);
+        padding: 96px 6%;
+        transition: background 0.3s ease;
+      }
+      .cta-box {
+        background: linear-gradient(135deg, #1a1a1a 0%, #1e2228 100%);
+        border: 1px solid rgba(200, 169, 110, 0.2);
+        border-radius: 24px;
+        padding: 80px 60px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        max-width: 860px;
+        margin: 0 auto;
+        transition: background 0.3s ease, border-color 0.3s ease;
+      }
+      [data-theme="light"] .cta-box {
+        background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+        border: 1px solid rgba(184, 134, 11, 0.2);
+      }
+      .cta-box::before {
+        content: "";
+        position: absolute;
+        top: -200px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(200, 169, 110, 0.07) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .cta-box .geo-deco {
+        position: absolute;
+        right: -60px;
+        bottom: -60px;
+        width: 240px;
+        height: 240px;
+        border: 1px solid rgba(200, 169, 110, 0.08);
+        clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+      }
+      .cta-title {
+        font-size: clamp(1.8rem, 3.5vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 20px;
+        position: relative;
+      }
+      .cta-desc {
+        color: var(--text-muted);
+        font-size: 1.05rem;
+        line-height: 1.75;
+        margin-bottom: 40px;
+        position: relative;
+      }
+      .cta-actions {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: relative;
+      }
+
+      /* ──────────────────────── FOOTER ──────────────────────── */
+      footer {
+        background: #0a0a0a;
+        border-top: 1px solid var(--border);
+        padding: 60px 6% 32px;
+        transition: background 0.3s ease, border-color 0.3s ease;
+      }
+      [data-theme="light"] footer {
+        background: #f0f0f0;
+      }
+      .footer-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 40px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 32px;
+      }
+      .footer-brand {
+        max-width: 280px;
+      }
+      .footer-tagline {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        margin-top: 14px;
+        line-height: 1.65;
+      }
+      .footer-col h4 {
+        color: var(--text-muted);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-col a {
+        color: var(--text-light);
+        text-decoration: none;
+        font-size: 0.875rem;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--accent);
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .footer-copy {
+        color: var(--text-muted);
+        font-size: 0.8rem;
+      }
+      .footer-email a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+      .footer-email a:hover {
+        text-decoration: underline;
+      }
+
+      /* ──────────────────────── SCROLL REVEAL ──────────────────────── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(32px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ──────────────────────── RESPONSIVE ──────────────────────── */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stat-item:nth-child(2) {
+          border-right: none;
+        }
+        .cta-box {
+          padding: 48px 28px;
+        }
+        .footer-top {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+      <a href="#" class="nav-logo">
+        <!-- Logo SVG: diamond rombo inspirado en brochure -->
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon
+            points="20,2 38,20 20,38 2,20"
+            fill="#1e1e1e"
+            stroke="#c8a96e"
+            stroke-width="1.5"
+          />
+          <polygon
+            points="20,8 32,20 20,32 8,20"
+            fill="#c8a96e"
+            opacity="0.15"
+          />
+          <text
+            x="20"
+            y="23"
+            font-family="Inter"
+            font-size="9"
+            font-weight="900"
+            fill="#c8a96e"
+            text-anchor="middle"
+          >
+            I&A
+          </text>
+        </svg>
+        <div>
+          <span class="nav-logo-text">I&A</span>
+          <span class="nav-logo-sub">TECNOLOGÍA</span>
+        </div>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">
+        <!-- Icono sol (mostrado en oscuro) -->
+        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#casos">Casos de éxito</a></li>
+      </ul>
+      <a href="mailto:contacto@iatecnologia.cl" class="nav-cta" id="nav-contact"
+        >Contáctanos</a
+      >
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_30fps.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="geo-shape geo-1"></div>
+      <div class="geo-shape geo-2"></div>
+      <div class="geo-shape geo-3"></div>
+      <div class="hero-content">
+        <div class="hero-badge">🇨🇱 Empresa Chilena · Desde 2024</div>
+        <h1 class="hero-title">
+          Soluciones tecnológicas<br /><span class="highlight"
+            >personalizadas</span
+          ><br />para empresas modernas
+        </h1>
+        <p class="hero-desc">
+          Transformamos su negocio con desarrollo de software a medida,
+          integración de sistemas e infraestructura en la nube. Más de 15 años
+          de experiencia en salud, fintech y pagos.
+        </p>
+        <div class="hero-actions">
+          <a href="#servicios" class="btn-primary" id="hero-services-btn">
+            <span>Ver servicios</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M3 8h10M9 4l4 4-4 4"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <a
+            href="mailto:contacto@iatecnologia.cl"
+            class="btn-secondary"
+            id="hero-contact-btn"
+          >
+            <span>Contactar ahora</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats" id="stats">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-number">+15</div>
+          <div class="stat-label">Años de experiencia</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Industrias clave</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-number">5+</div>
+          <div class="stat-label">Productos propios</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-number">3+</div>
+          <div class="stat-label">Casos de éxito</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONOCIMIENTO -->
+    <section class="conocimiento" id="conocimiento">
+      <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Conocimiento</span>
+        <h2 class="section-title">Áreas de especialización</h2>
+        <p class="section-desc">
+          Expertise profundo en las industrias de mayor impacto tecnológico en
+          Chile y Latinoamérica.
+        </p>
+      </div>
+      <div class="conocimiento-grid">
+        <div class="conocimiento-card reveal">
+          <div class="card-icon">🏥</div>
+          <h3 class="card-title">Salud & HIS</h3>
+          <p class="card-desc">
+            Sistemas de información hospitalaria e integraciones bajo estándar
+            HL7. Ficha electrónica, laboratorio, rayos y enfermería.
+          </p>
+        </div>
+        <div class="conocimiento-card reveal">
+          <div class="card-icon">🏦</div>
+          <h3 class="card-title">Fintech</h3>
+          <p class="card-desc">
+            Normativa Ley Fintech, ISO, PCI DSS y CMF. Soluciones de
+            cumplimiento y seguridad para servicios financieros digitales.
+          </p>
+        </div>
+        <div class="conocimiento-card reveal">
+          <div class="card-icon">💳</div>
+          <h3 class="card-title">Pagos & Comercio</h3>
+          <p class="card-desc">
+            E-Commerce, adquirencia, flujo banco-comercio y pasarelas de pago.
+            Integración con múltiples medios de pago de forma segura.
+          </p>
+        </div>
+        <div class="conocimiento-card reveal">
+          <div class="card-icon">📊</div>
+          <h3 class="card-title">Administrativo</h3>
+          <p class="card-desc">
+            Gestión de pasivos y facturación electrónica DTE. Documentos
+            tributarios electrónicos en la nube bajo normativa SII.
+          </p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="servicios" id="servicios">
+      <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Servicios</span>
+        <h2 class="section-title">Lo que hacemos por usted</h2>
+        <p class="section-desc">
+          Desde el requerimiento hasta el despliegue y soporte. Gestionamos el
+          ciclo de vida completo de sus soluciones tecnológicas.
+        </p>
+      </div>
+      <div class="servicios-grid">
+        <div class="servicio-card reveal">
+          <div
+            class="servicio-icon"
+            style="background: rgba(200, 169, 110, 0.12)"
+          >
+            ⚙️
+          </div>
+          <h3 class="servicio-title">Desarrollo a Medida</h3>
+          <p class="servicio-desc">
+            Ciclo de vida completo: desde requisitos hasta despliegue y soporte
+            continuo, con metodologías ágiles y tradicionales.
+          </p>
+          <div class="servicio-tags">
+            <span class="tag">Scrum</span><span class="tag">XP</span
+            ><span class="tag">RUP</span><span class="tag">Cascada</span>
+          </div>
+        </div>
+        <div class="servicio-card reveal">
+          <div
+            class="servicio-icon"
+            style="background: rgba(95, 168, 211, 0.12)"
+          >
+            ☁️
+          </div>
+          <h3 class="servicio-title">Soluciones en la Nube</h3>
+          <p class="servicio-desc">
+            Optimización de operaciones y escalabilidad sobre AWS y Google
+            Cloud. Migraciones, optimización de costos y arquitectura
+            cloud-native.
+          </p>
+          <div class="servicio-tags">
+            <span class="tag">AWS</span><span class="tag">GCloud</span
+            ><span class="tag">Docker</span><span class="tag">Jenkins</span>
+          </div>
+        </div>
+        <div class="servicio-card reveal">
+          <div
+            class="servicio-icon"
+            style="background: rgba(122, 173, 122, 0.12)"
+          >
+            🔗
+          </div>
+          <h3 class="servicio-title">Integración de Sistemas</h3>
+          <p class="servicio-desc">
+            Diseño de plataformas basadas en APIs y microservicios.
+            Integraciones con SAP, REST, MQ y Webhooks para conectar ecosistemas
+            complejos.
+          </p>
+          <div class="servicio-tags">
+            <span class="tag">SAP</span><span class="tag">REST</span
+            ><span class="tag">MQ</span><span class="tag">HL7</span>
+          </div>
+        </div>
+        <div class="servicio-card reveal">
+          <div
+            class="servicio-icon"
+            style="background: rgba(211, 95, 95, 0.12)"
+          >
+            📡
+          </div>
+          <h3 class="servicio-title">Monitoreo Integral</h3>
+          <p class="servicio-desc">
+            Supervisión en tiempo real de rendimiento y seguridad. Detección
+            proactiva de incidentes y dashboards de observabilidad operacional.
+          </p>
+          <div class="servicio-tags">
+            <span class="tag">Grafana</span><span class="tag">Graylog</span
+            ><span class="tag">SonarQube</span>
+          </div>
+        </div>
+        <div class="servicio-card reveal">
+          <div
+            class="servicio-icon"
+            style="background: rgba(154, 122, 205, 0.12)"
+          >
+            📚
+          </div>
+          <h3 class="servicio-title">Capacitación Interna</h3>
+          <p class="servicio-desc">
+            Formación continua a los equipos del cliente en tecnologías y
+            herramientas. Transferencia de conocimiento como parte del proyecto.
+          </p>
+          <div class="servicio-tags">
+            <span class="tag">Training</span><span class="tag">Workshops</span>
+          </div>
+        </div>
+        <div class="servicio-card reveal">
+          <div
+            class="servicio-icon"
+            style="background: rgba(200, 169, 110, 0.1)"
+          >
+            🔍
+          </div>
+          <h3 class="servicio-title">Consultoría Estratégica</h3>
+          <p class="servicio-desc">
+            Investigación y análisis de mercado. Ayudamos a entender el entorno
+            competitivo y a tomar decisiones basadas en datos y tendencias
+            tecnológicas.
+          </p>
+          <div class="servicio-tags">
+            <span class="tag">Strategy</span><span class="tag">Analysis</span>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section class="productos" id="productos">
+      <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Productos Propios</span>
+        <h2 class="section-title">Soluciones listas para implementar</h2>
+        <p class="section-desc">
+          Plataformas SaaS desarrolladas y probadas en producción, disponibles
+          para accelerar su digitalización.
+        </p>
+      </div>
+      <div class="productos-grid">
+        <div class="producto-card salud reveal">
+          <div class="producto-badge">Salud</div>
+          <h3 class="producto-name">I&A Salud</h3>
+          <p class="producto-desc">
+            Ficha electrónica integrada con laboratorio, rayos, enfermería y
+            módulos clínicos. Cumplimiento estándar HL7 para interoperabilidad.
+          </p>
+          <div class="producto-clients">
+            <span>✅</span>
+            <span
+              >Casos de éxito:
+              <strong
+                >Clínica Dávila · Hospital del Profesor · Codelco</strong
+              ></span
+            >
+          </div>
+        </div>
+        <div class="producto-card monitor reveal">
+          <div class="producto-badge">Monitoring</div>
+          <h3 class="producto-name">I&A Monitor</h3>
+          <p class="producto-desc">
+            Plataforma de monitoreo robusta para sistemas y dispositivos.
+            Alertas en tiempo real, dashboards operacionales y análisis de
+            performance.
+          </p>
+          <div class="producto-clients">
+            <span>📡</span>
+            <span>Monitoreo 24/7 de sistemas críticos en producción</span>
+          </div>
+        </div>
+        <div class="producto-card dte reveal">
+          <div class="producto-badge">Tributario</div>
+          <h3 class="producto-name">I&A DTE</h3>
+          <p class="producto-desc">
+            Sistema de generación de documentos tributarios electrónicos en la
+            nube. Facturas y boletas bajo normativa SII, 100% cloud y escalable.
+          </p>
+          <div class="producto-clients">
+            <span>📄</span>
+            <span>Compatible con normativa SII Chile · Integración API</span>
+          </div>
+        </div>
+        <div class="producto-card pasarela reveal">
+          <div class="producto-badge">Pagos</div>
+          <h3 class="producto-name">I&A Pasarela</h3>
+          <p class="producto-desc">
+            Herramienta para integrar de forma segura diversos medios de pago.
+            Cumplimiento PCI DSS, soporte multi-acquirer y reporting financiero.
+          </p>
+          <div class="producto-clients">
+            <span>💳</span>
+            <span>PCI DSS compliant · Multi-acquirer · API REST</span>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- STACK TECNOLÓGICO -->
+    <section class="stack" id="stack">
+      <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Stack Tecnológico</span>
+        <h2 class="section-title">Herramientas de alto nivel</h2>
+        <p class="section-desc">
+          Trabajamos con las tecnologías más robustas y actuales del mercado
+          para garantizar calidad y escalabilidad.
+        </p>
+      </div>
+      <div class="stack-categories">
+        <div class="reveal">
+          <div class="stack-category-title">Backend</div>
+          <div class="stack-pills">
+            <span class="pill"
+              ><span class="pill-dot dot-backend"></span>Python</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-backend"></span>Java</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-backend"></span>Node.js</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-backend"></span>PHP</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-backend"></span>.NET</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-backend"></span>Kotlin</span
+            >
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="stack-category-title">Frontend</div>
+          <div class="stack-pills">
+            <span class="pill"
+              ><span class="pill-dot dot-frontend"></span>React JS</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-frontend"></span>Vue.js</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-frontend"></span>Angular</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-frontend"></span>HTML / CSS</span
+            >
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="stack-category-title">Cloud & DevOps</div>
+          <div class="stack-pills">
+            <span class="pill"
+              ><span class="pill-dot dot-infra"></span>AWS</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-infra"></span>Google Cloud</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-infra"></span>Docker</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-infra"></span>Jenkins</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-infra"></span>Git</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-infra"></span>Red Hat / JBoss</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-infra"></span>SonarQube</span
+            >
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="stack-category-title">Bases de Datos</div>
+          <div class="stack-pills">
+            <span class="pill"
+              ><span class="pill-dot dot-db"></span>PostgreSQL</span
+            >
+            <span class="pill"><span class="pill-dot dot-db"></span>MySQL</span>
+            <span class="pill"><span class="pill-dot dot-db"></span>Redis</span>
+            <span class="pill"
+              ><span class="pill-dot dot-db"></span>SQL Server</span
+            >
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="stack-category-title">QA & Soporte</div>
+          <div class="stack-pills">
+            <span class="pill"
+              ><span class="pill-dot dot-qa"></span>Selenium</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-qa"></span>JMeter</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-qa"></span>SoapUI</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-qa"></span>Mantis Bug Tracker</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-qa"></span>Graylog</span
+            >
+            <span class="pill"
+              ><span class="pill-dot dot-qa"></span>Grafana</span
+            >
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- CASOS DE ÉXITO -->
+    <section class="casos" id="casos">
+      <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Casos de Éxito</span>
+        <h2 class="section-title">Empresas que confían en nosotros</h2>
+        <p class="section-desc">
+          Proyectos entregados con impacto real en organizaciones líderes de
+          Chile.
+        </p>
+      </div>
+      <div class="casos-grid">
+        <div class="caso-card reveal">
+          <div class="caso-icon">🏥</div>
+          <h3 class="caso-org">Clínica Dávila</h3>
+          <div class="caso-area">Salud · HIS</div>
+          <p class="caso-desc">
+            Implementación de I&A Salud con ficha electrónica integrada a
+            laboratorio, rayos y enfermería. Mejora significativa en tiempos de
+            atención.
+          </p>
+        </div>
+        <div class="caso-card reveal">
+          <div class="caso-icon">🏨</div>
+          <h3 class="caso-org">Hospital del Profesor</h3>
+          <div class="caso-area">Salud · HIS</div>
+          <p class="caso-desc">
+            Despliegue del sistema de información hospitalaria con integración
+            HL7 para interoperabilidad con equipos médicos y sistemas externos.
+          </p>
+        </div>
+        <div class="caso-card reveal">
+          <div class="caso-icon">⛏️</div>
+          <h3 class="caso-org">Codelco</h3>
+          <div class="caso-area">Minería · Salud Corporativa</div>
+          <p class="caso-desc">
+            Solución de salud corporativa para la gestión de atención médica de
+            colaboradores en las distintas faenas de la principal minera de
+            Chile.
+          </p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-final" id="contacto">
+      <div class="cta-box reveal">
+        <div class="geo-deco"></div>
+        <h2 class="cta-title">¿Listo para digitalizar<br />su empresa?</h2>
+        <p class="cta-desc">
+          Cuéntenos su desafío. Nuestro equipo de expertos está disponible para
+          evaluar su caso y proponer la solución tecnológica ideal.
+        </p>
+        <div class="cta-actions">
+          <a
+            href="mailto:contacto@iatecnologia.cl"
+            class="btn-primary"
+            id="cta-email-btn"
+          >
+            <span>📩 contacto@iatecnologia.cl</span>
+          </a>
+          <a href="#servicios" class="btn-secondary" id="cta-services-btn"
+            >Ver nuestros servicios</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a
+            href="#"
+            class="nav-logo"
+            style="margin-bottom: 12px; display: inline-flex"
+          >
+            <svg
+              viewBox="0 0 40 40"
+              width="32"
+              height="32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <polygon
+                points="20,2 38,20 20,38 2,20"
+                fill="#1e1e1e"
+                stroke="#c8a96e"
+                stroke-width="1.5"
+              />
+              <polygon
+                points="20,8 32,20 20,32 8,20"
+                fill="#c8a96e"
+                opacity="0.15"
+              />
+              <text
+                x="20"
+                y="23"
+                font-family="Inter"
+                font-size="9"
+                font-weight="900"
+                fill="#c8a96e"
+                text-anchor="middle"
+              >
+                I&A
+              </text>
+            </svg>
+            <div style="margin-left: 10px">
+              <span style="font-size: 1rem; font-weight: 700; color: white"
+                >I&A</span
+              >
+              <span
+                style="
+                  font-size: 0.6rem;
+                  font-weight: 400;
+                  letter-spacing: 0.15em;
+                  color: #8a8a8a;
+                  display: block;
+                "
+                >TECNOLOGÍA</span
+              >
+            </div>
+          </a>
+          <p class="footer-tagline">
+            Soluciones tecnológicas personalizadas para empresas modernas.
+            Empresa chilena con equipo de alta experiencia.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="#servicios">Desarrollo a Medida</a></li>
+            <li><a href="#servicios">Soluciones en la Nube</a></li>
+            <li><a href="#servicios">Integración de Sistemas</a></li>
+            <li><a href="#servicios">Monitoreo Integral</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Productos</h4>
+          <ul>
+            <li><a href="#productos">I&A Salud</a></li>
+            <li><a href="#productos">I&A Monitor</a></li>
+            <li><a href="#productos">I&A DTE</a></li>
+            <li><a href="#productos">I&A Pasarela</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Industrias</h4>
+          <ul>
+            <li><a href="#conocimiento">Salud</a></li>
+            <li><a href="#conocimiento">Fintech</a></li>
+            <li><a href="#conocimiento">Pagos</a></li>
+            <li><a href="#conocimiento">Administrativo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy"
+          >© 2026 I&A Tecnología. Todos los derechos reservados.</span
+        >
+        <div class="footer-email">
+          <a href="mailto:contacto@iatecnologia.cl">contacto@iatecnologia.cl</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Theme toggle
+      (function() {
+        const toggle = document.getElementById('theme-toggle');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const saved = localStorage.getItem('theme');
+        const initial = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', initial);
+
+        // Update icon based on theme
+        function updateIcon() {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          // Simple sun icon for both; could swap to moon if desired
+          toggle.innerHTML = isDark
+            ? '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>'
+            : '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+        }
+        updateIcon();
+
+        toggle.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-theme');
+          const next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+          updateIcon();
+        });
+      })();
+
+      // Navbar scroll effect
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) navbar.classList.add("scrolled");
+        else navbar.classList.remove("scrolled");
+      });
+
+      // Scroll reveal
+      const revealEls = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+              entry.target.style.transitionDelay = `${(i % 4) * 0.08}s`;
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
